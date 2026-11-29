@@ -1,57 +1,72 @@
-student = {
-    "name": "Muzammil",
-    "age": 19,
-    "field": "BCIS",
-    "marks": 85
-}
+student_list = {}
 
-def show_student():
-    print("Name  :", student["name"])
-    print("Age   :", student["age"])
-    print("Field :", student["field"])
-    print("Marks :", student["marks"])
 
-def check_even(number):
-    if number % 2 == 0:
-        print(f"{number} is Even")
+def add_student(name, semester):
+    if name in student_list:
+        print(f"{name} already exists")
     else:
-        print(f"{number} is Odd")
+        student_list[name] = semester
+        print(f"Added {name} with semester {semester}")
 
-print("===== Student Information =====")
-show_student()
 
-student["marks"] = 96
-print("\n===== After Updating Marks =====")
-show_student()
+def update_student(name, semester):
+    if name in student_list:
+        student_list[name] = semester
+        print(f"{name} updated to semester {semester}")
+    else:
+        print(f"{name} not found")
 
-if student["marks"] >= 50:
-    print("\nResult: Pass")
-else:
-    print("\nResult: Fail")
 
-print("\n===== Keys and Values =====")
-for key, value in student.items():
-    print(key, ":", value)
+def delete_student(name):
+    if name in student_list:
+        del student_list[name]
+        print(f"{name} successfully deleted")
+    else:
+        print(f"{name} not found")
 
-subjects = ["Python", "ICT", "English", "Math", "Programming"]
 
-print("\n===== Subjects =====")
-for subject in subjects:
-    print(subject)
+def view_all_student():
+    if student_list:
+        for name, semester in student_list.items():
+            print(f"{name} : {semester}")
+    else:
+        print("Student Not Found")
 
-print("\n===== Numbers 1 to 5 =====")
-i = 1
-while i <= 5:
-    print(i)
-    i += 1
 
-print("\n===== Even or Odd =====")
-check_even(80)
-check_even(77)
+def main():
+    while True:
+        print("\nStudent Management System")
+        print("1. Add Student")
+        print("2. Update Student")
+        print("3. Delete Student")
+        print("4. View All Students")
+        print("5. Exit")
 
-marks = [80, 75, 90, 65, 85]
+        choice = int(input("Enter the choice: "))
 
-print("\n===== Marks Calculation =====")
-print("Total marks  :", sum(marks))
-print("Maximum marks:", max(marks))
-print("Minimum marks:", min(marks))
+        if choice == 1:
+            name = input("Enter student name: ")
+            semester = int(input("Enter student semester: "))
+            add_student(name, semester)
+
+        elif choice == 2:
+            name = input("Enter student name: ")
+            semester = int(input("Enter student semester: "))
+            update_student(name, semester)
+
+        elif choice == 3:
+            name = input("Enter student name: ")
+            delete_student(name)
+
+        elif choice == 4:
+            view_all_student()
+
+        elif choice == 5:
+            print("This program is closing...")
+            break
+
+        else:
+            print("Invalid Choice...")
+
+
+main()
