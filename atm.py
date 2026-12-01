@@ -8,7 +8,7 @@ pin = input("Enter your PIN: ")
 
 if correct_pin == pin:
 
-    print(f"\nWelcome {name}!")
+    print(f"\nWelcome To {name}!")
 
     while True:
 
@@ -31,7 +31,7 @@ if correct_pin == pin:
                     balance += amount
                     print(f"New Balance: Rs. {balance}")
                 else:
-                    print("Enter a valid amount!")
+                    print("Enter a valid amount......")
 
             case "3":
                 amount = int(input("Enter amount to withdraw: "))
@@ -40,14 +40,14 @@ if correct_pin == pin:
                     balance -= amount
                     print(f"New Balance: Rs. {balance}")
                 else:
-                    print("Invalid amount!")
+                    print("Invalid amount......")
 
             case "4":
                 print(f"Thank you {name} for visiting this ATM Program!")
                 break
 
             case _:
-                print("Invalid choice!")
+                print("Invalid choice......")
 
 else:
-    print("Invalid PIN!")
+    print("Invalid PIN......")
