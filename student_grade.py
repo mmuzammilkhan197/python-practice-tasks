@@ -1,12 +1,12 @@
 name = input("Enter student's name: ")
-m1 = int(input("Enter marks in Subject 1 (out of 100): "))
-m2 = int(input("Enter marks in Subject 2 (out of 100): "))
-m3 = int(input("Enter marks in Subject 3 (out of 100): "))
+sub1 = int(input("Enter marks in Subject 1 (out of 100): "))
+sub2 = int(input("Enter marks in Subject 2 (out of 100): "))
+sub3 = int(input("Enter marks in Subject 3 (out of 100): "))
 
-if not (0 <= m1 <= 100 and 0 <= m2 <= 100 and 0 <= m3 <= 100):
+if not (0 <= sub1 <= 100 and 0 <= sub2 <= 100 and 0 <= sub3 <= 100):
     print("Invalid Marks")
 else:
-    total = m1 + m2 + m3
+    total = sub1 + sub2 + sub3
     percentage = total / 300 * 100
 
     if percentage >= 90:
