@@ -2,12 +2,12 @@ import random
 
 secret = random.randint(1, 100)
 attempts = 0
-max_attempts = 7
+max_attempts = 5
 guess = 0
 
 print("===== NUMBER GUESSING GAME =====")
 print("Guess a number between 1 and 100")
-print("You have only 7 attempts.\n")
+print("You have only 5 attempts.\n")
 
 while guess != secret and attempts < max_attempts:
     guess = int(input("Guess the number: "))
