@@ -1,6 +1,5 @@
 student_list = {}
 
-
 def add_student(name, department):
     if name in student_list:
         print(f"{name} already exists")
