@@ -1,7 +1,7 @@
 import random
 
 emojis = {"r": "🛘", "p": "📃", "s": "✂️"}
-choices = ("r", "p", "s")
+choices = tuple(emojis.keys())
 
 
 def get_user_choice():
@@ -31,6 +31,14 @@ def determine_winner(user_choice, computer_choice):
         case _:
             print("Result: Computer Wins!")
 
+def exit_game():
+    choice = input("Do you want to quit the game? (y/n): ").lower()
+
+    if choice == "y":
+        print("Thanks for playing!")
+        return True
+    else:
+        return False
 
 def play_game():
     while True:
@@ -41,6 +49,9 @@ def play_game():
         display_choice(user_choice, computer_choice)
 
         determine_winner(user_choice, computer_choice)
+
+        if exit_game():
+            break
 
 
 play_game()
