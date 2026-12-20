@@ -20,7 +20,7 @@ else:
     elif percentage >= 50:
         grade = "D"
     else:
-        grade = "F"
+        grade = "Fail"
 
     if percentage >= 50:
         result = "Pass"
