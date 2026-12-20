@@ -1,72 +1,122 @@
-def print_menu():
-  print('\nTodo List Menu:')
-  print('1. View Tasks')
-  print('2. Add a Task')
-  print('3. Remove a Task')
-  print('4. Exit')
+todo_list = []
 
 
-def get_choice():
-  while True:
-    choice = input('Enter your choice: ')
-    valid_choices = ('1', '2', '3', '4')
-    if choice not in valid_choices:
-      print('Invalid choice')
-      continue
+# Function to display menu
+def show_menu():
+    print("\n" + "=" * 35)
+    print("          TODO LIST MANAGER")
+    print("=" * 35)
+    print("1. Add New Task")
+    print("2. Remove Task")
+    print("3. Update Task")
+    print("4. View All Tasks")
+    print("5. Exit")
+    print("=" * 35)
+
+
+# Function to add a task
+def add_task():
+    task = input("Enter your new task: ").strip()
+
+    if not task:
+        print("\nError: Task cannot be empty.")
+    elif task in todo_list:
+        print("\nThis task already exists in your list.")
     else:
-      return choice
+        todo_list.append(task)
+        print(f"\nSuccess! '{task}' has been added to your todo list.")
 
 
-def display_tasks(tasks):
-  if not tasks:
-    print('No tasks in the list.')
-    return
-  
-  for index, task in enumerate(tasks, start=1):
-    print(f'{index}. {task}')
+# Function to remove a task
+def remove_task():
+    if not todo_list:
+        print("\nYour todo list is empty. There is no task to remove.")
+        return
 
+    print("\n--- Remove Task ---")
+    view_tasks()
 
-def add_task(tasks):
-  while True:
-    task = input('Enter a new task: ').strip()
-    if len(task) != 0:
-      tasks.append(task)
-      break
+    task = input("\nEnter the task you want to remove: ").strip()
+
+    if task in todo_list:
+        todo_list.remove(task)
+        print(f"\nSuccess! '{task}' has been removed from your todo list.")
     else:
-      print('Invalid task!')
+        print("\nError: The task you entered was not found.")
 
 
-def remove_task(tasks):
-  display_tasks(tasks)
+# Function to update a task
+def update_task():
+    if not todo_list:
+        print("\nYour todo list is empty. There is no task to update.")
+        return
 
-  while True:
+    print("\n--- Update Task ---")
+    view_tasks()
+
+    old_task = input("\nEnter the existing task: ").strip()
+
+    if old_task in todo_list:
+        new_task = input("Enter the new task: ").strip()
+
+        if not new_task:
+            print("\nError: New task cannot be empty.")
+        elif new_task in todo_list:
+            print("\nThis task already exists in your todo list.")
+        else:
+            index = todo_list.index(old_task)
+            todo_list[index] = new_task
+
+            print(f"\nSuccess! '{old_task}' has been updated to '{new_task}'.")
+    else:
+        print("\nError: The task you entered was not found.")
+
+
+# Function to view all tasks
+def view_tasks():
+    print("\n" + "-" * 35)
+    print("           YOUR TODO TASKS")
+    print("-" * 35)
+
+    if not todo_list:
+        print("Your todo list is currently empty.")
+    else:
+        for index, task in enumerate(todo_list, start=1):
+            print(f"{index}. {task}")
+
+        print("-" * 35)
+        print(f"Total Tasks: {len(todo_list)}")
+
+    print("-" * 35)
+
+
+# Main program
+while True:
+    show_menu()
+
     try:
-      task_number = int(input('Enter the task number: '))
-      if 1 <= task_number <= len(tasks):
-        tasks.pop(task_number - 1)
-        break
-      else:
-        raise ValueError
+        choice = int(input("Enter your choice (1-5): "))
+
+        match choice:
+            case 1:
+                add_task()
+
+            case 2:
+                remove_task()
+
+            case 3:
+                update_task()
+
+            case 4:
+                view_tasks()
+
+            case 5:
+                print("\nThank you for using Todo List Manager!")
+                print("Goodbye! Have a productive day.")
+                break
+
+            case _:
+                print("\nInvalid choice! Please select a number from 1 to 5.")
+
     except ValueError:
-      print('Invalid task number')
-
-def main():
-  tasks = []
-
-  while True:
-    print_menu()
-
-    choice = get_choice()
-
-    if choice == '1':
-      display_tasks(tasks)
-    elif choice == '2':
-      add_task(tasks)
-    elif choice == '3':
-      remove_task(tasks)
-    else:
-      break
-  
-
-if __name__ == '__main__':
-  main()
+        print("\nInvalid input! Please enter a valid number.")
