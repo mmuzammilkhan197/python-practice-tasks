@@ -1,4 +1,4 @@
-balance = 800000
+balance = 400000
 correct_pin = "1234"
 
 print("===== Welcome to Simple ATM =====\n")
